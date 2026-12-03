@@ -28,7 +28,7 @@ class ReviewsServiceProvider extends ServiceProvider
         });
 
         config('rapidez.models.product')::macro('reviewCountPerPercent', function () {
-            return Cache::store('array')->rememberForever('reviewsGroupedByAveragePercent:'.$this->getKey(), function () {
+            return Cache::store('array')->rememberForever('reviewsGroupedByAveragePercent:'.config('rapidez.store').':'.$this->getKey(), function () {
                 $review = new Review();
                 $ratingOptionVote = new RatingOptionVote();
 
@@ -41,7 +41,14 @@ class ReviewsServiceProvider extends ServiceProvider
                         '=',
                         $review->qualifyColumn('review_id')
                     )
+                    ->join(
+                        'review_store',
+                        'review_store.review_id',
+                        '=',
+                        $review->qualifyColumn('review_id')
+                    )
                     ->where($review->qualifyColumn('entity_pk_value'), $this->getKey())
+                    ->where('review_store.store_id', config('rapidez.store'))
                     ->groupBy($review->qualifyColumn('review_id'));
 
                 return DB::query()
