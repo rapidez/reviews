@@ -1,6 +1,12 @@
 # Changelog 
 
-[Unreleased changes](https://github.com/rapidez/reviews/compare/5.4.0...5.4.0)
+[Unreleased changes](https://github.com/rapidez/reviews/compare/5.4.1...5.4.1)
+## [5.4.1](https://github.com/rapidez/reviews/releases/tag/5.4.1) - 2026-12-08
+
+### Fixed
+
+- Make review buckets store specific (#63)
+
 ## [5.4.0](https://github.com/rapidez/reviews/releases/tag/5.4.0) - 2026-11-27
 
 ### Changed
